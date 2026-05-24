@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="White A Point - شدادات رياضية فاخرة، مصنوعة لتدوم وتُلهم">
+<title>WHITE A POINT — الفاخر للمحترفين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --black-2: #0f0f0f;
+    --black-3: #161616;
+    --black-4: #1e1e1e;
+    --white: #f5f0eb;
+    --white-dim: #c8c0b8;
+    --gold: #c9a96e;
+    --gold-light: #e8c98a;
+    --gold-dim: #7a6040;
+    --accent: #ffffff;
+    --border: rgba(201,169,110,0.18);
+    --border-bright: rgba(228, 227, 227, 0.45);
+    --purple-product: #3d2060;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, opacity 0.2s;
+    opacity: 0.6;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.35;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 900;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 5%;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(8,8,8,0.98);
+    border-bottom-color: var(--border-bright);
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 2vw, 18px);
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    color: var(--white-dim);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; right: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: none; background: none; border: none; padding: 5px;
+  }
+  .hamburger span {
+    display: block; width: 26px; height: 1px; background: var(--gold);
+    transition: all 0.3s;
+  }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; background: rgba(8,8,8,0.98);
+    z-index: 850; flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+    backdrop-filter: blur(20px);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--white); text-decoration: none; font-size: 28px;
+    font-weight: 300; letter-spacing: 0.2em;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close {
+    position: absolute; top: 30px; left: 5%;
+    background: none; border: none; color: var(--gold); font-size: 28px; cursor: none;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 120px 5% 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 30% 50%, rgba(201,169,110,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 80% 20%, rgba(61,32,96,0.15) 0%, transparent 50%),
+      var(--black);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; max-width: 900px; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(10px, 1.5vw, 13px);
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 9vw, 110px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+  .hero-title .line-gold { color: var(--gold); display: block; }
+  .hero-title .line-white { color: var(--white); display: block; font-weight: 400; font-size: 0.55em; letter-spacing: 0.05em; margin-top: 12px; }
+  .hero-subtitle {
+    font-size: clamp(15px, 2vw, 18px);
+    color: var(--white-dim);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 600px; margin: 0 auto 56px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: var(--black);
+    padding: 16px 40px; font-size: 15px; font-weight: 700;
+    letter-spacing: 0.15em; text-decoration: none;
+    border: none; cursor: none;
+    transition: all 0.3s ease;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    font-family: 'Cairo', sans-serif;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(201,169,110,0.3);
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: transparent; color: var(--white);
+    padding: 15px 40px; font-size: 15px; font-weight: 400;
+    letter-spacing: 0.1em; text-decoration: none;
+    border: 1px solid var(--border-bright); cursor: none;
+    transition: all 0.3s ease;
+    font-family: 'Cairo', sans-serif;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold); color: var(--gold);
+    background: rgba(201,169,110,0.05);
+  }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0; animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .hero-scroll span {
+    font-size: 11px; letter-spacing: 0.3em; color: var(--gold-dim); text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ─── BRAND STRIP ─── */
+  .brand-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+    overflow: hidden;
+    background: var(--black-2);
+  }
+  .strip-track {
+    display: flex; align-items: center; gap: 60px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  .strip-item {
+    font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 0.4em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 30px;
+  }
+  .strip-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+
+  /* ─── STORY ─── */
+  .story {
+    padding: 120px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .story-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 0.5em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .story-label::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .story-title {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700; line-height: 1.2; margin-bottom: 28px;
+    color: var(--white);
+  }
+  .story-title em { font-style: normal; color: var(--gold); }
+  .story-text {
+    color: var(--white-dim); font-size: 16px; line-height: 2;
+    font-weight: 300; margin-bottom: 20px;
+  }
+  .story-visual {
+    position: relative;
+  }
+  .story-quote-block {
+    background: var(--black-3);
+    border: 1px solid var(--border);
+    padding: 48px;
+    position: relative;
+  }
+  .story-quote-block::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 60px; height: 60px;
+    border-top: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+  .story-quote-block::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 60px; height: 60px;
+    border-bottom: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+  .story-arabic {
+    font-size: 22px; line-height: 2.2;
+    color: var(--white); font-weight: 400;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .story-tagline {
+    font-family: 'Cinzel', serif;
+    font-size: 12px; letter-spacing: 0.4em;
+    color: var(--gold); text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* ─── PRODUCTS ─── */
+  .products {
+    padding: 100px 5%;
+    background: var(--black-2);
+    position: relative;
+  }
+  .products::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .section-header {
+    text-align: center; margin-bottom: 80px;
+  }
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 0.5em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: ''; display: block; width: 50px; height: 1px; background: var(--border-bright);
+  }
+  .section-title {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700; color: var(--white); margin-bottom: 16px;
+  }
+  .section-sub {
+    color: var(--white-dim); font-size: 16px; font-weight: 300; max-width: 500px; margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .product-card {
+    position: relative; overflow: hidden;
+    background: var(--black-3);
+    aspect-ratio: 3/4;
+    cursor: none;
+  }
+  .product-card.large { grid-row: span 2; aspect-ratio: auto; }
+  .product-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .product-card:hover .product-bg { transform: scale(1.06); }
+
+  /* Product visual backgrounds */
+  .card-purple .product-bg {
+    background: radial-gradient(ellipse at 50% 70%, #2a1245 0%, #0f0818 60%, #050308 100%);
+  }
+  .card-black .product-bg {
+    background: radial-gradient(ellipse at 50% 70%, #1a1a1a 0%, #0d0d0d 60%, #050505 100%);
+  }
+  .card-white .product-bg {
+    background: radial-gradient(ellipse at 50% 70%, #2a2520 0%, #1a1714 60%, #0e0d0b 100%);
+  }
+  .card-brand .product-bg {
+    background: radial-gradient(ellipse at 50% 50%, #1a1410 0%, #0a0808 100%);
+  }
+
+  /* Product illustrations */
+  .product-visual {
+    position: absolute;
+    bottom: 20%; left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    transition: transform 0.6s ease;
+  }
+  .product-card:hover .product-visual { transform: translateX(-50%) translateY(-8px); }
+
+  .wrap-visual {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .wrap-coil {
+    width: 100%; height: 90px;
+    border-radius: 50%;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .wrap-coil-inner {
+    width: 85%; height: 85%;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wrap-coil-core {
+    width: 60%; height: 60%;
+    border-radius: 50%;
+  }
+  .wrap-tail {
+    width: 85%; height: 28px;
+    border-radius: 6px;
+    position: relative;
+  }
+  .wrap-label-text {
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: 'Cinzel', serif;
+    font-size: 7px; letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+
+  /* Purple wrap */
+  .purple-coil { background: conic-gradient(#4a2580, #3d1f6e, #2d1552, #4a2580, #5c2f98, #4a2580); box-shadow: 0 0 40px rgba(74,37,128,0.5); }
+  .purple-coil-inner { background: conic-gradient(#3d1f6e, #2d1552, #3d1f6e); }
+  .purple-coil-core { background: radial-gradient(#5c2f98, #2d1552); }
+  .purple-tail { background: linear-gradient(90deg, #4a2580, #5c2f98); box-shadow: 0 0 20px rgba(74,37,128,0.4); }
+  .purple-label { color: rgba(255,255,255,0.7); }
+
+  /* Black wrap */
+  .black-coil { background: conic-gradient(#2a2a2a, #1a1a1a, #0f0f0f, #2a2a2a); box-shadow: 0 0 30px rgba(255,255,255,0.05); }
+  .black-coil-inner { background: conic-gradient(#1a1a1a, #0d0d0d, #1a1a1a); }
+  .black-coil-core { background: radial-gradient(#2a2a2a, #0a0a0a); }
+  .black-tail { background: linear-gradient(90deg, #1a1a1a, #2a2a2a); border: 1px solid rgba(255,255,255,0.08); }
+  .black-label { color: rgba(255,255,255,0.5); }
+
+  /* White wrap */
+  .white-coil { background: conic-gradient(#e8e0d0, #d4c9b5, #c0b59a, #e8e0d0); box-shadow: 0 0 40px rgba(232,224,208,0.2); }
+  .white-coil-inner { background: conic-gradient(#d4c9b5, #bfb49f, #d4c9b5); }
+  .white-coil-core { background: radial-gradient(#ede5d5, #c0b59a); }
+  .white-tail { background: linear-gradient(90deg, #d4c9b5, #e8e0d0); box-shadow: 0 0 20px rgba(232,224,208,0.15); }
+  .white-label { color: rgba(50,40,30,0.7); }
+
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.4) 40%, transparent 70%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 36px;
+  }
+  .product-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px; letter-spacing: 0.3em;
+    color: var(--gold); margin-bottom: 8px;
+    text-transform: uppercase;
+    transform: translateY(8px); opacity: 0;
+    transition: all 0.4s ease 0.1s;
+  }
+  .product-title {
+    font-size: 22px; font-weight: 700; color: var(--white);
+    margin-bottom: 6px;
+    transform: translateY(8px); opacity: 0;
+    transition: all 0.4s ease 0.15s;
+  }
+  .product-desc {
+    font-size: 13px; color: var(--white-dim); font-weight: 300;
+    transform: translateY(8px); opacity: 0;
+    transition: all 0.4s ease 0.2s;
+  }
+  .product-card:hover .product-name,
+  .product-card:hover .product-title,
+  .product-card:hover .product-desc {
+    transform: translateY(0); opacity: 1;
+  }
+  .product-badge {
+    position: absolute; top: 24px; right: 24px;
+    background: rgba(201,169,110,0.12);
+    border: 1px solid var(--border-bright);
+    color: var(--gold);
+    font-size: 10px; font-family: 'Cinzel', serif;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 6px 14px;
+    backdrop-filter: blur(10px);
+  }
+
+  /* Brand card */
+  .card-brand-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 30px;
+  }
+  .brand-logo-display {
+    width: 120px; height: 120px;
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .brand-explosion {
+    position: absolute; inset: 0;
+    background: conic-gradient(
+      transparent 0deg, var(--gold-dim) 10deg, transparent 20deg,
+      transparent 60deg, var(--gold-dim) 70deg, transparent 80deg,
+      transparent 120deg, var(--gold-dim) 130deg, transparent 140deg,
+      transparent 180deg, var(--gold-dim) 190deg, transparent 200deg,
+      transparent 240deg, var(--gold-dim) 250deg, transparent 260deg,
+      transparent 300deg, var(--gold-dim) 310deg, transparent 320deg
+    );
+    border-radius: 50%;
+    animation: spin 20s linear infinite;
+    opacity: 0.6;
+  }
+  .brand-center-dot {
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 30px var(--gold);
+    z-index: 1;
+  }
+  .brand-name-large {
+    font-family: 'Cinzel', serif;
+    font-size: 20px; letter-spacing: 0.4em;
+    color: var(--gold); text-align: center;
+    text-transform: uppercase;
+  }
+  .brand-name-large span { display: block; font-size: 12px; letter-spacing: 0.6em; margin-top: 4px; color: var(--gold-dim); }
+
+  /* ─── PRICING ─── */
+  .pricing {
+    padding: 120px 5%;
+    position: relative;
+    text-align: center;
+  }
+  .pricing-container {
+    max-width: 800px; margin: 0 auto;
+  }
+  .pricing-card {
+    background: var(--black-3);
+    border: 1px solid var(--border);
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .pricing-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,169,110,0.06), transparent);
+    pointer-events: none;
+  }
+  .pricing-ornament {
+    font-family: 'Cinzel', serif;
+    font-size: 10px; letter-spacing: 0.6em;
+    color: var(--gold-dim); text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .pricing-amount {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(60px, 12vw, 100px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .pricing-currency {
+    font-size: 0.35em; color: var(--gold-dim); vertical-align: super; margin-left: 8px;
+  }
+  .pricing-per {
+    font-size: 16px; color: var(--white-dim); font-weight: 300;
+    margin-bottom: 50px; letter-spacing: 0.1em;
+  }
+  .pricing-features {
+    display: flex; flex-direction: column; gap: 16px;
+    margin-bottom: 50px; text-align: right;
+  }
+  .pricing-feature {
+    display: flex; align-items: center; gap: 16px; justify-content: center;
+    font-size: 15px; color: var(--white-dim); font-weight: 300;
+  }
+  .feature-dot {
+    width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0;
+  }
+  .pricing-divider {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--border-bright), transparent);
+    margin: 40px auto;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    padding: 100px 5%;
+    background: var(--black-2);
+    position: relative;
+  }
+  .contact::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .contact-grid {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center;
+  }
+  .contact-info .section-title { text-align: right; margin-bottom: 24px; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px; justify-content: flex-start;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 18px;
+    flex-shrink: 0;
+  }
+  .contact-text { color: var(--white-dim); font-size: 15px; font-weight: 300; line-height: 1.6; }
+  .contact-text strong { color: var(--white); font-weight: 600; display: block; font-size: 17px; }
+
+  .whatsapp-btn {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    background: #25D366; color: #fff;
+    padding: 20px 48px;
+    font-size: 17px; font-weight: 700; font-family: 'Cairo', sans-serif;
+    text-decoration: none; letter-spacing: 0.05em;
+    border: none; cursor: none;
+    transition: all 0.3s ease;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    margin-bottom: 20px;
+  }
+  .whatsapp-btn:hover {
+    background: #1da855;
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(37,211,102,0.3);
+  }
+  .whatsapp-icon {
+    width: 24px; height: 24px;
+  }
+  .contact-note {
+    font-size: 13px; color: var(--gold-dim); text-align: center; letter-spacing: 0.05em;
+  }
+
+  .contact-visual {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-card-display {
+    width: 100%; max-width: 340px;
+    background: var(--black-3);
+    border: 1px solid var(--border);
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+  }
+  .contact-card-display::before {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 40px; height: 40px;
+    border-top: 1px solid var(--gold); border-right: 1px solid var(--gold);
+  }
+  .contact-card-display::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 40px; height: 40px;
+    border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold);
+  }
+  .contact-phone-display {
+    font-family: 'Cinzel', serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .contact-phone-label {
+    font-size: 12px; letter-spacing: 0.3em; color: var(--gold-dim);
+    text-transform: uppercase; font-family: 'Cinzel', serif;
+  }
+
+  /* ─── INSTAGRAM ─── */
+  .instagram {
+    padding: 80px 5%;
+    text-align: center;
+  }
+  .ig-handle {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(20px, 4vw, 36px);
+    color: var(--white); letter-spacing: 0.1em;
+    margin-top: 24px;
+  }
+  .ig-handle a { color: var(--gold); text-decoration: none; }
+  .ig-handle a:hover { color: var(--gold-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+    background: var(--black);
+  }
+  .footer-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 14px; letter-spacing: 0.3em; color: var(--gold);
+  }
+  .footer-copy {
+    font-size: 13px; color: var(--gold-dim);
+    font-family: 'Cinzel', serif; letter-spacing: 0.1em;
+  }
+  .footer-links {
+    display: flex; gap: 30px; list-style: none;
+  }
+  .footer-links a {
+    font-size: 12px; color: var(--gold-dim); text-decoration: none;
+    letter-spacing: 0.1em; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ─── KEYFRAMES ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); } to { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; } 50% { opacity: 1; }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); } to { transform: rotate(360deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .story { grid-template-columns: 1fr; gap: 60px; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .product-card.large { grid-row: span 1; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-info .section-title { text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .pricing-card { padding: 50px 30px; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+    .hero-cta { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#products" onclick="closeMobile()">المنتجات</a>
+  <a href="#pricing" onclick="closeMobile()">الأسعار</a>
+  <a href="#contact" onclick="closeMobile()">التواصل</a>
+</div>
+
+<!-- Nav -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">White A Point</a>
+  <ul class="nav-links">
+    <li><a href="#products">المنتجات</a></li>
+    <li><a href="#story">القصة</a></li>
+    <li><a href="#pricing">الأسعار</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="openMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">الحرفة • الأصالة • الفخامة</p>
+    <h1 class="hero-title">
+      <span class="line-gold">WHITE A POINT</span>
+      <span class="line-white">شدادات لا تُنسى</span>
+    </h1>
+    <p class="hero-subtitle">
+      كل شداد معمول لنفس الهدف — اختار المقاومة الصح،<br>والنتيجة هتفرق جدًا.
+    </p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-primary">اكتشف المجموعة</a>
+      <a href="#contact" class="btn-outline">اطلب الآن</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Brand Strip -->
+<div class="brand-strip">
+  <div class="strip-track">
+    <div class="strip-item">WHITE A POINT <div class="strip-dot"></div></div>
+    <div class="strip-item">شدادات فاخرة <div class="strip-dot"></div></div>
+    <div class="strip-item">PREMIUM WRAPS <div class="strip-dot"></div></div>
+    <div class="strip-item">صنع للمحترفين <div class="strip-dot"></div></div>
+    <div class="strip-item">SINCE 2026 <div class="strip-dot"></div></div>
+    <div class="strip-item">اختار الصح <div class="strip-dot"></div></div>
+    <!-- duplicate for seamless loop -->
+    <div class="strip-item">WHITE A POINT <div class="strip-dot"></div></div>
+    <div class="strip-item">شدادات فاخرة <div class="strip-dot"></div></div>
+    <div class="strip-item">PREMIUM WRAPS <div class="strip-dot"></div></div>
+    <div class="strip-item">صنع للمحترفين <div class="strip-dot"></div></div>
+    <div class="strip-item">SINCE 2026 <div class="strip-dot"></div></div>
+    <div class="strip-item">اختار الصح <div class="strip-dot"></div></div>
+  </div>
+</div>
+
+<!-- Story -->
+<section class="story" id="story">
+  <div class="story-text-col reveal">
+    <div class="story-label">القصة</div>
+    <h2 class="story-title">ومن هنا<br><em>بدأت...</em></h2>
+    <p class="story-text">
+      فكرة صغيرة جدًا، جات في وقت كله شبه بعضه. نفس اللبس، نفس الكلام، نفس المحاولات — إن الكل يبقى ظاهر.
+    </p>
+    <p class="story-text">
+      لكن إحنا ماكناش عايزين نبقى الأعلى صوت... كنا عايزين نبقى الحاجة اللي تفضل في بالك حق بعد ما تمشي.
+    </p>
+    <p class="story-text">
+      أول قطعة اتعملت ماكانتش كاملة، وأول فكرة ماكانتش واضحة — لكن كان فيه إحساس ثابت. إن المختلف مش لازم يصرخ عشان يتشاف.
+    </p>
+  </div>
+  <div class="story-visual reveal">
+    <div class="story-quote-block">
+      <p class="story-arabic">
+        كل شداد معمول<br>لنفس الهدف
+      </p>
+      <div class="pricing-divider"></div>
+      <p class="story-arabic" style="font-size:17px; color: var(--white-dim);">
+        ومع الوقت، وايت بوينت هيبقى للناس اللي وجودها هادي... بس مستحيل يتنسى.
+      </p>
+      <p class="story-tagline">White A Point — 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">المجموعة</div>
+    <h2 class="section-title">اختار لونك</h2>
+    <p class="section-sub">ثلاثة ألوان، نفس الجودة، نفس الهدف — نقي شدادك صح.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Purple -->
+    <div class="product-card card-purple large">
+      <div class="product-bg"></div>
+      <div class="product-visual">
+        <div class="wrap-visual">
+          <div class="wrap-coil">
+            <div class="wrap-coil purple-coil">
+              <div class="wrap-coil-inner purple-coil-inner">
+                <div class="wrap-coil-core purple-coil-core"></div>
+              </div>
+            </div>
+          </div>
+          <div class="wrap-tail purple-tail">
+            <span class="wrap-label-text purple-label">WHITE A POINT</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-badge">الأكثر طلبًا</div>
+      <div class="product-overlay">
+        <div class="product-name">النسخة البنفسجية</div>
+        <div class="product-title">Purple Edition</div>
+        <div class="product-desc">فاخر، مميز، ومختلف — اللون اللي يفرق</div>
+      </div>
+    </div>
+
+    <!-- Black -->
+    <div class="product-card card-black">
+      <div class="product-bg"></div>
+      <div class="product-visual" style="bottom:15%;">
+        <div class="wrap-visual">
+          <div class="wrap-coil" style="height:70px;">
+            <div class="wrap-coil black-coil" style="width:100%;height:100%;">
+              <div class="wrap-coil-inner black-coil-inner">
+                <div class="wrap-coil-core black-coil-core"></div>
+              </div>
+            </div>
+          </div>
+          <div class="wrap-tail black-tail" style="height:22px;">
+            <span class="wrap-label-text black-label">WHITE A POINT</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-name">النسخة السوداء</div>
+        <div class="product-title">Black Edition</div>
+        <div class="product-desc">كلاسيك لا يتكرر</div>
+      </div>
+    </div>
+
+    <!-- White -->
+    <div class="product-card card-white">
+      <div class="product-bg"></div>
+      <div class="product-visual" style="bottom:15%;">
+        <div class="wrap-visual">
+          <div class="wrap-coil" style="height:70px;">
+            <div class="wrap-coil white-coil" style="width:100%;height:100%;">
+              <div class="wrap-coil-inner white-coil-inner">
+                <div class="wrap-coil-core white-coil-core"></div>
+              </div>
+            </div>
+          </div>
+          <div class="wrap-tail white-tail" style="height:22px;">
+            <span class="wrap-label-text white-label">WHITE A POINT</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-name">النسخة البيضاء</div>
+        <div class="product-title">White Edition</div>
+        <div class="product-desc">نقاء في كل تفصيلة</div>
+      </div>
+    </div>
+
+    <!-- Brand card -->
+    <div class="product-card card-brand" style="grid-column: span 2; aspect-ratio: 16/5;">
+      <div class="product-bg"></div>
+      <div class="card-brand-inner">
+        <div class="brand-logo-display">
+          <div class="brand-explosion"></div>
+          <div class="brand-center-dot"></div>
+        </div>
+        <div class="brand-name-large">
+          WHITE A POINT
+          <span>PREMIUM WRAPS — EST. 2026</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <div class="pricing-container reveal">
+    <div class="section-eyebrow" style="margin-bottom:20px;">الأسعار</div>
+    <div class="pricing-card">
+      <p class="pricing-ornament">◆ سعر القطعة ◆</p>
+      <div class="pricing-amount">370<span class="pricing-currency">EGP</span></div>
+      <p class="pricing-per">كل قطعة — بمفردها</p>
+      <div class="pricing-divider"></div>
+      <div class="pricing-features">
+        <div class="pricing-feature">
+          <div class="feature-dot"></div>
+          <span>شدادات يد عالية الجودة</span>
+          <div class="feature-dot"></div>
+        </div>
+        <div class="pricing-feature">
+          <div class="feature-dot"></div>
+          <span>متاح بثلاثة ألوان: بنفسجي، أسود، وأبيض</span>
+          <div class="feature-dot"></div>
+        </div>
+        <div class="pricing-feature">
+          <div class="feature-dot"></div>
+          <span>مقاومة صح = نتيجة هتفرق</span>
+          <div class="feature-dot"></div>
+        </div>
+        <div class="pricing-feature">
+          <div class="feature-dot"></div>
+          <span>تصميم فاخر يناسب المحترفين</span>
+          <div class="feature-dot"></div>
+        </div>
+      </div>
+      <a href="https://wa.me/201500998191?text=أريد الطلب من White A Point" target="_blank" class="btn-primary" style="display:inline-flex; margin: 0 auto;">
+        اطلب الآن — 370 جنيه
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-eyebrow" style="justify-content:flex-start; margin-bottom:16px;">التواصل</div>
+      <h2 class="section-title" style="font-size:clamp(24px,4vw,38px);">عايز تطلب<br>أو تدفع؟</h2>
+      <p style="color:var(--white-dim); font-size:15px; line-height:2; margin-bottom:32px; font-weight:300;">
+        تواصل معنا مباشرة عبر واتساب وهنرد عليك في أسرع وقت. الطلب سهل وسريع.
+      </p>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <strong>01500998191</strong>
+          متاح للتواصل والطلب
+        </div>
+      </div>
+      <div class="contact-detail" style="margin-bottom:36px;">
+        <div class="contact-icon">📸</div>
+        <div class="contact-text">
+          <strong>@white_a_point</strong>
+          تابعنا على إنستجرام
+        </div>
+      </div>
+      <a href="https://wa.me/201500998191?text=أريد الطلب من White A Point" target="_blank" class="whatsapp-btn">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        تواصل عبر واتساب
+      </a>
+      <p class="contact-note">اضغط وهيفتحلك واتساب مباشرة</p>
+    </div>
+
+    <div class="contact-visual reveal">
+      <div class="contact-card-display">
+        <div class="brand-logo-display" style="margin: 0 auto 30px; width:80px; height:80px;">
+          <div class="brand-explosion" style="animation-duration:15s;"></div>
+          <div class="brand-center-dot" style="width:12px;height:12px;"></div>
+        </div>
+        <p class="pricing-ornament" style="margin-bottom:20px;">للطلب والدفع</p>
+        <div class="contact-phone-display">01500998191</div>
+        <div class="contact-phone-label">واتساب · اتصال</div>
+        <div class="pricing-divider" style="margin: 24px auto;"></div>
+        <p style="font-size:13px; color:var(--gold-dim); font-family:'Cinzel',serif; letter-spacing:0.2em;">@white_a_point</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Instagram CTA -->
+<section class="instagram">
+  <div class="section-eyebrow reveal">تابعنا</div>
+  <h2 class="ig-handle reveal">إنستجرام: <a href="https://instagram.com/white_a_point" target="_blank">@white_a_point</a></h2>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">WHITE A POINT</div>
+  <ul class="footer-links">
+    <li><a href="#products">المنتجات</a></li>
+    <li><a href="#pricing">الأسعار</a></li>
+    <li><a href="#contact">التواصل</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 White A Point. جميع الحقوق محفوظة.</p>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function openMobile() { document.getElementById('mobileMenu').classList.add('open'); }
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+  document.getElementById('mobileClose').onclick = closeMobile;
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(r => io.observe(r));
+</script>
+</body>
+</html>
